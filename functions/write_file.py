@@ -1,5 +1,26 @@
 import os, io
 
+from google.genai import types
+
+schema_write_file = types.FunctionDeclaration(
+    name="write_file",
+    description="Write to specified regular file within working directory, creating parent directories and the file itself if they don't already exist, and reporting the character length of the written file.",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="Directory path of file to be written to, relative to the working directory",
+            ),
+            "content": types.Schema(
+                type=types.Type.STRING,
+                description="Content to be written to the specified file."
+            ),
+        },
+        required=["file_path", "content",]
+    ),
+)
+
 
 def write_file(working_directory: str, file_path: str, content: str) -> str:
     try:

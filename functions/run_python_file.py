@@ -1,5 +1,31 @@
 import os, subprocess, io
 
+from google.genai import types
+
+
+schema_run_python_file = types.FunctionDeclaration(
+    name="run_python_file",
+    description="Exectute specified Python file within working directory, reporting exit code, stdout, stderr on successful execution, or exception on failure",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="Directory path of Python file to be executed, relative to the working directory",
+            ),
+            "args": types.Schema(
+                type=types.Type.ARRAY,
+                items=types.Schema(
+                    type=types.Type.STRING,
+                    description="Argument to be passed to the specified Python file to be executed",
+                ),
+            ),
+        },
+        required=["file_path",]
+    ),
+)
+
+
 def run_python_file(
         working_directory: str, file_path: str, args: list[str] | None = None
 ) -> str:

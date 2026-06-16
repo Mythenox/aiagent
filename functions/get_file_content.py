@@ -1,7 +1,22 @@
 import os, io
+from google.genai import types
 
 from config import MAX_CHARS
 
+schema_get_file_content = types.FunctionDeclaration(
+    name="get_file_content",
+    description=f"Read contents of specified regular file within working directory as plain text, truncating at {MAX_CHARS} characters",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="Directory path of file to be read, relative to the working directory",
+            ),
+        },
+        required=["file_path",]
+    ),
+)
 
 def get_file_content(working_directory: str, file_path: str) -> str:
     try: 
