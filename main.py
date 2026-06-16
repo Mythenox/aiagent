@@ -6,7 +6,7 @@ from google import genai
 from google.genai import types
 
 from prompts import system_prompt
-from call_function import available_functions
+from call_function import available_functions, call_function
 
 
 def main():
@@ -42,12 +42,30 @@ def main():
             print(f"Prompt tokens: {response.usage_metadata.prompt_token_count}")
             print(f"Response tokens: {response.usage_metadata.candidates_token_count}")
             if response.function_calls:
+                results = []
                 for function_call in response.function_calls:
-                    print(f"Calling function: {function_call.name}({function_call.args})")
+                    function_call_result = call_function(function_call, verbose=True)
+                    if not function_call_result.parts:
+                        raise Exception("function call .parts list empty")
+                    elif function_call_result.parts[0].function_response == None:
+                        raise Exception("Expected FunctionResponse, found None")
+                    elif function_call_result.parts[0].function_response.response == None:
+                        raise Exception("Function result not found")
+                    results.append(function_call_result.parts[0])
+                    print(f"-> {function_call_result.parts[0].function_response.response}")
             print(f"Response: {response.text}")
         else:
             if response.function_calls:
+                results = []
                 for function_call in response.function_calls:
+                    function_call_result = call_function(function_call, verbose=True)
+                    if not function_call_result.parts:
+                        raise Exception("function call .parts list empty")
+                    elif function_call_result.parts[0].function_response == None:
+                        raise Exception("Expected FunctionResponse, found None")
+                    elif function_call_result.parts[0].function_response.response == None:
+                        raise Exception("Function result not found")
+                    results.append(function_call_result.parts[0])
                     print(f"Calling function: {function_call.name}({function_call.args})")
             print(f"Response: {response.text}")
     else:
