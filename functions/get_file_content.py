@@ -11,7 +11,7 @@ def get_file_content(working_directory: str, file_path: str) -> str:
         valid_target_path = os.path.commonpath([working_dir_abs, target_dir]) == working_dir_abs
 
         if not valid_target_path:
-            return f'Error: Cannot list "{file_path}" as it is outside the permitted working directory'
+            return f'Error: Cannot read "{file_path}" as it is outside the permitted working directory'
         elif not os.path.isfile(target_dir):
             return f'Error: File not found or is not a regular file: "{file_path}"'
         
