@@ -11,3 +11,6 @@ wheels/
 
 # API Keys
 .env
+
+# Other
+conversation_history.txt
